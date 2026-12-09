@@ -1,8 +1,8 @@
-name: جدولي 1.31.7 - البطاقات والإعدادات والتقارير
+name: جدولي 1.31.9 - تحسين سرعة التنقل والتقارير
 
 on:
   push:
-    branches: [main, master, jadwali-v1.31.7]
+    branches: [main, master, jadwali-v1.31.9]
   pull_request:
     branches: [main, master]
   workflow_dispatch:
@@ -33,9 +33,9 @@ jobs:
           import zipfile
           
           ROOT = Path(os.environ['GITHUB_WORKSPACE']).resolve()
-          TARGET = '1.31.7'
+          TARGET = '1.31.9'
           STAGE = ROOT / '.build_source'
-          VERSION = re.compile(r'(?m)^version:\s*1\.31\.7(?:\+\d+)?\s*$')
+          VERSION = re.compile(r'(?m)^version:\s*1\.31\.9(?:\+\d+)?\s*$')
           
           
           def valid_project(where: Path) -> bool:
@@ -104,9 +104,9 @@ jobs:
           archives = [p for p in ROOT.glob('*.zip') if p.is_file()]
           def priority(p: Path) -> tuple[int, str]:
               n = p.name.lower()
-              if n.startswith('jadwali-school-project-v1.31.7'):
+              if n.startswith('jadwali-school-project-v1.31.9'):
                   return (0, n)
-              if n.startswith('jadwali-project-and-build-v1.31.7'):
+              if n.startswith('jadwali-project-and-build-v1.31.9'):
                   return (1, n)
               return (2, n)
           archives.sort(key=priority)
@@ -125,12 +125,12 @@ jobs:
                       break
           
           if not project:
-              print('::error::ملفات المشروع غير مرفوعة أو الإصدار غير صحيح. ارفع ZIP مشروع جدولي 1.31.7 نفسه إلى جذر المستودع (Add file > Upload files > Commit changes) ثم أعد تشغيل Actions.')
+              print('::error::ملفات المشروع غير مرفوعة أو الإصدار غير صحيح. ارفع ZIP مشروع جدولي 1.31.9 نفسه إلى جذر المستودع (Add file > Upload files > Commit changes) ثم أعد تشغيل Actions.')
               print('الملفات الموجودة في جذر الفرع:', flush=True)
               for item in sorted(ROOT.iterdir()):
                   if item.name != '.git':
                       print('  ' + item.name)
-              print('يجب أن يتضمن المشروع pubspec.yaml وlib/main.dart وandroid/ وأن يكون إصداره 1.31.7.')
+              print('يجب أن يتضمن المشروع pubspec.yaml وlib/main.dart وandroid/ وأن يكون إصداره 1.31.9.')
               sys.exit(1)
           
           relative = project.relative_to(ROOT).as_posix()
@@ -144,12 +144,12 @@ jobs:
           print('✅ الإصدار مطابق:', TARGET, flush=True)
           JADWALI_PROJECT_DETECTOR
 
-      - name: التحقق من اختيار إصدار الواجهة الحديثة 1.31.7
+      - name: التحقق من اختيار إصدار الواجهة الحديثة 1.31.9
         shell: bash
         run: |
           set -euo pipefail
-          grep -Eq '^version:[[:space:]]*1[.]31[.]7([+][0-9]+)?[[:space:]]*$' "$PROJECT_DIR/pubspec.yaml" || {
-            echo '::error::إصدار المشروع غير مطابق لـ 1.31.7. راجع pubspec.yaml داخل ZIP.'
+          grep -Eq '^version:[[:space:]]*1[.]31[.]9([+][0-9]+)?[[:space:]]*$' "$PROJECT_DIR/pubspec.yaml" || {
+            echo '::error::إصدار المشروع غير مطابق لـ 1.31.9. راجع pubspec.yaml داخل ZIP.'
             exit 1
           }
           test -f "$PROJECT_DIR/lib/features/timetable/repair_undo_dialog.dart"
@@ -169,7 +169,7 @@ jobs:
           test -f "$PROJECT_DIR/test/modern_ui_128_test.dart"
           test -f "$PROJECT_DIR/test/v1310_user_requirements_test.dart"
           test -f "$PROJECT_DIR/ci/test_v1310_source.py"
-          echo 'تم اختيار مصدر جدولي 1.31.7 بواجهة Flutter الحديثة.'
+          echo 'تم اختيار مصدر جدولي 1.31.9 بواجهة Flutter الحديثة.'
 
       - name: اختبار القيود والإتاحة على نسخة المدرسة المجهولة الأسماء
         shell: bash
@@ -324,6 +324,12 @@ jobs:
               sys.exit(main())
           JADWALI_NDK
 
+      - name: تجهيز CMake لبناء HiGHS المحلي
+        shell: bash
+        run: |
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install \
+            "cmake;3.22.1" "build-tools;35.0.0" "platforms;android-35" "platforms;android-34"
+
       - name: إعداد توقيع ثابت (اختياري)
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -370,6 +376,20 @@ jobs:
       - name: تهيئة سجل الاختبارات
         shell: bash
         run: echo "Flutter tests not started yet" > "$GITHUB_WORKSPACE/jadwali-tests.log"
+
+      - name: اختبار جسر HiGHS والتدقيق المستقل
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          toolchain="$ANDROID_SDK_ROOT/cmake/3.22.1/bin"
+          native="$RUNNER_TEMP/jadwali-highs-test"
+          "$toolchain/cmake" -S android/app/src/main/cpp -B "$native" \
+            -G Ninja -DCMAKE_MAKE_PROGRAM="$toolchain/ninja" -DCMAKE_BUILD_TYPE=Release
+          "$toolchain/cmake" --build "$native" --parallel 2
+          JADWALI_HIGHS_LIBRARY="$native/libjadwali_highs.so" \
+            flutter test --reporter expanded test/highs_engine_test.dart \
+            2>&1 | tee -a "$GITHUB_WORKSPACE/jadwali-tests.log"
 
       - name: التحقق من صياغة ملفات الواجهة الجديدة
         shell: bash
