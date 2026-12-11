@@ -1,8 +1,8 @@
-name: جدولي 1.31.9 - تحسين سرعة التنقل والتقارير
+name: جدولي 1.31.11 - جدول اليوم وإتاحة المعلمين
 
 on:
   push:
-    branches: [main, master, jadwali-v1.31.9]
+    branches: [main, master, jadwali-v1.31.11]
   pull_request:
     branches: [main, master]
   workflow_dispatch:
@@ -33,9 +33,9 @@ jobs:
           import zipfile
           
           ROOT = Path(os.environ['GITHUB_WORKSPACE']).resolve()
-          TARGET = '1.31.9'
+          TARGET = '1.31.11'
           STAGE = ROOT / '.build_source'
-          VERSION = re.compile(r'(?m)^version:\s*1\.31\.9(?:\+\d+)?\s*$')
+          VERSION = re.compile(r'(?m)^version:\s*1\.31\.11(?:\+\d+)?\s*$')
           
           
           def valid_project(where: Path) -> bool:
@@ -104,9 +104,9 @@ jobs:
           archives = [p for p in ROOT.glob('*.zip') if p.is_file()]
           def priority(p: Path) -> tuple[int, str]:
               n = p.name.lower()
-              if n.startswith('jadwali-school-project-v1.31.9'):
+              if n.startswith('jadwali-school-project-v1.31.11'):
                   return (0, n)
-              if n.startswith('jadwali-project-and-build-v1.31.9'):
+              if n.startswith('jadwali-project-and-build-v1.31.11'):
                   return (1, n)
               return (2, n)
           archives.sort(key=priority)
@@ -125,12 +125,12 @@ jobs:
                       break
           
           if not project:
-              print('::error::ملفات المشروع غير مرفوعة أو الإصدار غير صحيح. ارفع ZIP مشروع جدولي 1.31.9 نفسه إلى جذر المستودع (Add file > Upload files > Commit changes) ثم أعد تشغيل Actions.')
+              print('::error::ملفات المشروع غير مرفوعة أو الإصدار غير صحيح. ارفع ZIP مشروع جدولي 1.31.11 نفسه إلى جذر المستودع (Add file > Upload files > Commit changes) ثم أعد تشغيل Actions.')
               print('الملفات الموجودة في جذر الفرع:', flush=True)
               for item in sorted(ROOT.iterdir()):
                   if item.name != '.git':
                       print('  ' + item.name)
-              print('يجب أن يتضمن المشروع pubspec.yaml وlib/main.dart وandroid/ وأن يكون إصداره 1.31.9.')
+              print('يجب أن يتضمن المشروع pubspec.yaml وlib/main.dart وandroid/ وأن يكون إصداره 1.31.11.')
               sys.exit(1)
           
           relative = project.relative_to(ROOT).as_posix()
@@ -144,12 +144,12 @@ jobs:
           print('✅ الإصدار مطابق:', TARGET, flush=True)
           JADWALI_PROJECT_DETECTOR
 
-      - name: التحقق من اختيار إصدار الواجهة الحديثة 1.31.9
+      - name: التحقق من اختيار إصدار الواجهة الحديثة 1.31.11
         shell: bash
         run: |
           set -euo pipefail
-          grep -Eq '^version:[[:space:]]*1[.]31[.]9([+][0-9]+)?[[:space:]]*$' "$PROJECT_DIR/pubspec.yaml" || {
-            echo '::error::إصدار المشروع غير مطابق لـ 1.31.9. راجع pubspec.yaml داخل ZIP.'
+          grep -Eq '^version:[[:space:]]*1[.]31[.]11([+][0-9]+)?[[:space:]]*$' "$PROJECT_DIR/pubspec.yaml" || {
+            echo '::error::إصدار المشروع غير مطابق لـ 1.31.11. راجع pubspec.yaml داخل ZIP.'
             exit 1
           }
           test -f "$PROJECT_DIR/lib/features/timetable/repair_undo_dialog.dart"
@@ -169,7 +169,7 @@ jobs:
           test -f "$PROJECT_DIR/test/modern_ui_128_test.dart"
           test -f "$PROJECT_DIR/test/v1310_user_requirements_test.dart"
           test -f "$PROJECT_DIR/ci/test_v1310_source.py"
-          echo 'تم اختيار مصدر جدولي 1.31.9 بواجهة Flutter الحديثة.'
+          echo 'تم اختيار مصدر جدولي 1.31.11 بواجهة Flutter الحديثة.'
 
       - name: اختبار القيود والإتاحة على نسخة المدرسة المجهولة الأسماء
         shell: bash
