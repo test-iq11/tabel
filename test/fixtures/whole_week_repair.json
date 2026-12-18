@@ -1,0 +1,239 @@
+{
+  "sections": [
+    {
+      "id": 1,
+      "grade_id": 1,
+      "max_daily_lessons": 3
+    },
+    {
+      "id": 2,
+      "grade_id": 1,
+      "max_daily_lessons": 3
+    },
+    {
+      "id": 3,
+      "grade_id": 1,
+      "max_daily_lessons": 3
+    }
+  ],
+  "requirements": [
+    {
+      "section_id": 1,
+      "subject_id": 1,
+      "weekly_lessons": 2,
+      "allow_same_day": 0
+    },
+    {
+      "section_id": 1,
+      "subject_id": 2,
+      "weekly_lessons": 2,
+      "allow_same_day": 0
+    },
+    {
+      "section_id": 1,
+      "subject_id": 3,
+      "weekly_lessons": 2,
+      "allow_same_day": 0
+    },
+    {
+      "section_id": 2,
+      "subject_id": 1,
+      "weekly_lessons": 2,
+      "allow_same_day": 0
+    },
+    {
+      "section_id": 2,
+      "subject_id": 2,
+      "weekly_lessons": 2,
+      "allow_same_day": 0
+    },
+    {
+      "section_id": 2,
+      "subject_id": 3,
+      "weekly_lessons": 2,
+      "allow_same_day": 0
+    },
+    {
+      "section_id": 3,
+      "subject_id": 1,
+      "weekly_lessons": 2,
+      "allow_same_day": 0
+    },
+    {
+      "section_id": 3,
+      "subject_id": 2,
+      "weekly_lessons": 2,
+      "allow_same_day": 0
+    },
+    {
+      "section_id": 3,
+      "subject_id": 3,
+      "weekly_lessons": 2,
+      "allow_same_day": 0
+    }
+  ],
+  "teachers": [
+    {
+      "id": 1,
+      "weekly_load": 6,
+      "max_daily_lessons": 3,
+      "max_consecutive_lessons": 3
+    },
+    {
+      "id": 2,
+      "weekly_load": 6,
+      "max_daily_lessons": 3,
+      "max_consecutive_lessons": 3
+    },
+    {
+      "id": 3,
+      "weekly_load": 6,
+      "max_daily_lessons": 3,
+      "max_consecutive_lessons": 3
+    },
+    {
+      "id": 4,
+      "weekly_load": 6,
+      "max_daily_lessons": 3,
+      "max_consecutive_lessons": 3
+    }
+  ],
+  "qualifications": [
+    {
+      "teacher_id": 1,
+      "subject_id": 1
+    },
+    {
+      "teacher_id": 1,
+      "subject_id": 2
+    },
+    {
+      "teacher_id": 1,
+      "subject_id": 3
+    },
+    {
+      "teacher_id": 2,
+      "subject_id": 1
+    },
+    {
+      "teacher_id": 2,
+      "subject_id": 2
+    },
+    {
+      "teacher_id": 3,
+      "subject_id": 1
+    },
+    {
+      "teacher_id": 3,
+      "subject_id": 3
+    }
+  ],
+  "days": [
+    {
+      "id": 1,
+      "position": 1,
+      "is_active": 1,
+      "name": "الأحد"
+    },
+    {
+      "id": 2,
+      "position": 2,
+      "is_active": 1,
+      "name": "الاثنين"
+    },
+    {
+      "id": 3,
+      "position": 3,
+      "is_active": 1,
+      "name": "الخميس"
+    }
+  ],
+  "slots": [
+    {
+      "id": 1,
+      "position": 1,
+      "kind": "lesson",
+      "is_available": 1
+    },
+    {
+      "id": 2,
+      "position": 2,
+      "kind": "lesson",
+      "is_available": 1
+    },
+    {
+      "id": 3,
+      "position": 3,
+      "kind": "lesson",
+      "is_available": 1
+    }
+  ],
+  "teacherAvailability": [
+    {
+      "teacher_id": 1,
+      "day_id": 1,
+      "slot_id": 3,
+      "is_available": 0
+    },
+    {
+      "teacher_id": 1,
+      "day_id": 2,
+      "slot_id": 1,
+      "is_available": 0
+    },
+    {
+      "teacher_id": 1,
+      "day_id": 2,
+      "slot_id": 2,
+      "is_available": 0
+    },
+    {
+      "teacher_id": 2,
+      "day_id": 1,
+      "slot_id": 3,
+      "is_available": 0
+    },
+    {
+      "teacher_id": 2,
+      "day_id": 3,
+      "slot_id": 3,
+      "is_available": 0
+    },
+    {
+      "teacher_id": 3,
+      "day_id": 1,
+      "slot_id": 1,
+      "is_available": 0
+    },
+    {
+      "teacher_id": 3,
+      "day_id": 2,
+      "slot_id": 2,
+      "is_available": 0
+    },
+    {
+      "teacher_id": 3,
+      "day_id": 2,
+      "slot_id": 3,
+      "is_available": 0
+    },
+    {
+      "teacher_id": 4,
+      "day_id": 1,
+      "slot_id": 1,
+      "is_available": 0
+    },
+    {
+      "teacher_id": 4,
+      "day_id": 2,
+      "slot_id": 2,
+      "is_available": 0
+    },
+    {
+      "teacher_id": 4,
+      "day_id": 3,
+      "slot_id": 2,
+      "is_available": 0
+    }
+  ]
+}

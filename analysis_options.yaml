@@ -1,0 +1,9 @@
+analyzer:
+  exclude:
+    - build/**
+    - .dart_tool/**
+    - android/**
+    - windows/**
+linter:
+  rules:
+    avoid_print: true

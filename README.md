@@ -2,8 +2,52 @@
 
 تطبيق Flutter لإعداد الجداول المدرسية ومراجعة التعارضات وطباعة التقارير دون إنترنت.
 
+## إصدار 1.31.16
+
+[التحميل من GitHub Releases](https://github.com/ALI-IQ12/tabel/releases/latest) · [صور التعديلات](docs/1.31.16/README.md) · [نموذج تقرير النصاب](docs/1.31.16/example.pdf)
+
+ملفات Flutter متاحة مباشرة في [lib](lib) مع [اختبارات التطبيق](test) وملفات بناء [أندرويد](android) و[ويندوز](windows). يحتوي [فرع الإصدار](https://github.com/ALI-IQ12/tabel/tree/jadwali-v1.31.16) على إجراءات البناء والتحقق من التوقيع.
+
+Full Flutter source for Jadwali 1.31.16 is in this repository. [App entry point](lib/main.dart) · [Build configuration](pubspec.yaml) · [Source archive](https://github.com/ALI-IQ12/tabel/archive/refs/heads/jadwali-v1.31.16.zip).
+
+## قبل تثبيت إصدار أندرويد
+
+**تغيّر مفتاح توقيع أندرويد بدءًا من 1.31.16.** لن يقبل أندرويد تثبيت هذه النسخة فوق 1.31.15 أو أي نسخة أقدم بتوقيع مختلف. اتبع الخطوات التالية مرة واحدة لحماية جداولك.
+
+1. افتح النسخة القديمة وانتقل إلى الإعدادات ← النسخ الاحتياطية ← إنشاء نسخة احتياطية.
+2. احفظ ملف JSON في مجلد التنزيلات أو على جهاز آخر، وتأكد من وجوده وإمكانية فتحه قبل إزالة التطبيق. إزالة التطبيق تحذف بياناته المحلية.
+3. بعد التحقق من النسخة الاحتياطية، أزل النسخة القديمة وثبّت ملف APK الجديد.
+4. اختر الإعدادات ← النسخ الاحتياطية ← استعادة نسخة احتياطية، وحدّد الملف وراجع الجداول.
+
+إذا كنت تثبّت التطبيق لأول مرة، يمكنك تثبيت ملف APK مباشرة. لا يتأثر إصدار ويندوز بتغيير توقيع أندرويد.
+
+بصمة SHA-256 لشهادة أندرويد الجديدة
+
+`235e3fb10e2ec7112eff80f1ec50dcc92f6caf6c17943cb98be6cf7805e4a541`
+
+## ما تغيّر
+
+- إذا مُنع جميع المعلّمين المؤهّلين للمادة والصف من يوم كامل، يُرفع حد تكرار المادة تلقائيًا لبقية الأيام مع الحفاظ على النصاب الأسبوعي ومنع المعلم والأقفال. يعود الحد المحفوظ عند عودة الإتاحة.
+- أصبحت نوافذ فحص التوزيع وشرح التعذّر والبحث المعمّق أكثر وضوحًا على الشاشات الصغيرة، ويمكن توسيع تفاصيل الفحص.
+- تظهر الفترات الممنوعة في شبكة مرتّبة مع عدّاد للفترات المختارة.
+- يعرض تقرير «النصاب لكل صف ومادة» الحصص المطلوبة لكل شعبة ومجاميع الصفوف والمواد والإجمالي، ويدعم الطباعة والتصدير.
+- يتبع تقريرا «النصاب الأسبوعي للمعلمين» و«الحصص المطلوبة» تنسيق الطباعة الملوّن نفسه، مع تمييز الموزع والمتبقي والزيادة.
+
+## التطوير
+
+يتضمن أرشيف المصدر ملفات Flutter وأندرويد وويندوز والاختبارات ومصدر المحرك الأصلي وترخيصه. استخدم Flutter 3.47.7 مع JDK 17 وNDK 28.2.13676358 وCMake 3.22.1 لبناء أندرويد. يحتاج إصدار ويندوز إلى Visual Studio مع أدوات تطوير سطح المكتب بلغة C++ وInno Setup.
+
+```sh
+flutter pub get --enforce-lockfile
+flutter analyze --no-fatal-infos
+flutter test --concurrency=2 --reporter expanded
+flutter build apk --release
+```
+
+احتفظ بمفتاح التوقيع خارج المستودع. يستخدم Gradle توقيع الاختبار عند غياب ملف إعداد التوقيع المحلي. حمّل النسخة الموقعة المنشورة في Releases للتحديث. احتفظ بنسخة احتياطية خارج التطبيق قبل الترقية من إصدار تجريبي قديم يختلف توقيعه.
+
 ## مصدر إصدار 1.31.15
 
-[تصفّح ملفات مصدر Flutter لإصدار 1.31.15](https://github.com/test-iq11/tabel/tree/orion-source-v1.31.15) أو [نزّل شجرة المصدر ZIP](https://github.com/test-iq11/tabel/archive/refs/heads/orion-source-v1.31.15.zip).
+[تصفّح ملفات مصدر Flutter لإصدار 1.31.15](https://github.com/ALI-IQ12/tabel/tree/orion-source-v1.31.15) أو [نزّل شجرة المصدر ZIP](https://github.com/ALI-IQ12/tabel/archive/refs/heads/orion-source-v1.31.15.zip).
 
-[Browse the Flutter source for Jadwali 1.31.15](https://github.com/test-iq11/tabel/tree/orion-source-v1.31.15), including the app, Android and Windows build files, and the local scheduling engine. This source snapshot excludes signing credentials and school data fixtures of unverified origin.
+[Browse the Flutter source for Jadwali 1.31.15](https://github.com/ALI-IQ12/tabel/tree/orion-source-v1.31.15), including the app, Android and Windows build files, and the local scheduling engine. This source snapshot excludes signing credentials and school data fixtures of unverified origin.

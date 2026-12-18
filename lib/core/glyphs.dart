@@ -1,0 +1,48 @@
+import 'package:flutter/widgets.dart';
+
+abstract final class Glyphs {
+  static const house = IconData(0xe0f8, fontFamily: 'Lucide');
+  static const graduationCap = IconData(0xe233, fontFamily: 'Lucide');
+  static const calendarDays = IconData(0xe2b8, fontFamily: 'Lucide');
+  static const chartColumn = IconData(0xe2a2, fontFamily: 'Lucide');
+  static const settings = IconData(0xe157, fontFamily: 'Lucide');
+  static const menu = IconData(0xe118, fontFamily: 'Lucide');
+  static const search = IconData(0xe154, fontFamily: 'Lucide');
+  static const moonStar = IconData(0xe414, fontFamily: 'Lucide');
+  static const sun = IconData(0xe17b, fontFamily: 'Lucide');
+  static const bell = IconData(0xe05d, fontFamily: 'Lucide');
+  static const bellDot = IconData(0xe42f, fontFamily: 'Lucide');
+  static const calendarRange = IconData(0xe2bc, fontFamily: 'Lucide');
+  static const calendarClock = IconData(0xe303, fontFamily: 'Lucide');
+  static const calendarCheck2 = IconData(0xe2b7, fontFamily: 'Lucide');
+  static const school = IconData(0xe3e6, fontFamily: 'Lucide');
+  static const usersRound = IconData(0xe472, fontFamily: 'Lucide');
+  static const bookOpen = IconData(0xe063, fontFamily: 'Lucide');
+  static const layoutGrid = IconData(0xe104, fontFamily: 'Lucide');
+  static const wandSparkles = IconData(0xe35a, fontFamily: 'Lucide');
+  static const shieldCheck = IconData(0xe1fe, fontFamily: 'Lucide');
+  static const fileText = IconData(0xe0d0, fontFamily: 'Lucide');
+  static const userRoundX = IconData(0xe471, fontFamily: 'Lucide');
+  static const databaseBackup = IconData(0xe3ae, fontFamily: 'Lucide');
+  static const chevronLeft = IconData(0xe072, fontFamily: 'Lucide');
+  static const chevronDown = IconData(0xe071, fontFamily: 'Lucide');
+  static const arrowRight = IconData(0xe04d, fontFamily: 'Lucide');
+  static const arrowLeft = IconData(0xe04c, fontFamily: 'Lucide');
+  static const libraryBig = IconData(0xe552, fontFamily: 'Lucide');
+  static const clipboardCheck = IconData(0xe218, fontFamily: 'Lucide');
+  static const history = IconData(0xe1f4, fontFamily: 'Lucide');
+  static const chartNoAxesCombined = IconData(0xe610, fontFamily: 'Lucide');
+  static const clock3 = IconData(0xe24f, fontFamily: 'Lucide');
+  static const circleHelp = IconData(0xe082, fontFamily: 'Lucide');
+  static const landmark = IconData(0xe239, fontFamily: 'Lucide');
+  static const pencilLine = IconData(0xe4f4, fontFamily: 'Lucide');
+  static const palette = IconData(0xe1dc, fontFamily: 'Lucide');
+  static const folderClock = IconData(0xe332, fontFamily: 'Lucide');
+  static const flaskConical = IconData(0xe0da, fontFamily: 'Lucide');
+  static const panelRight = IconData(0xe435, fontFamily: 'Lucide');
+  static const monitor = IconData(0xe120, fontFamily: 'Lucide');
+  static const lockKeyhole = IconData(0xe535, fontFamily: 'Lucide');
+  static const x = IconData(0xe1b1, fontFamily: 'Lucide');
+  static const check = IconData(0xe070, fontFamily: 'Lucide');
+  static const slidersHorizontal = IconData(0xe299, fontFamily: 'Lucide');
+}

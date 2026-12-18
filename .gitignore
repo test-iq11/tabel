@@ -1,0 +1,25 @@
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+android/key.properties
+android/local.properties
+android/.gradle/
+android/.cxx/
+android/app/.cxx/
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.apk
+*.aab
+*.db
+*.sqlite
+
+# Keep credentials, private exports and local backups out of Git.
+.env
+.env.*
+*.pem
+*.key
+*.sqlite3
+*.db-wal
+*.db-shm
